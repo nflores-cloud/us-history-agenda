@@ -783,8 +783,9 @@ $("prev").addEventListener("click", () => go(addDays(weekStart,-7)));
 $("next").addEventListener("click", () => go(addDays(weekStart,7)));
 $("thisWeek").addEventListener("click", () => go(new Date()));
 $("jump").addEventListener("change", e => { if (e.target.value) go(fromIso(e.target.value)); });
-/* ?week=this : lock the page to the current week (no week navigation) */
-if (/[?&]week=this\b/.test(location.search)) { const n = document.querySelector("nav.nav"); if (n) n.hidden = true; }
+/* ?week=this locks to the current week; ?week=YYYY-MM-DD locks to that week. Both hide week navigation. */
+{ const m = location.search.match(/[?&]week=(this|\d{4}-\d{2}-\d{2})\b/);
+  if (m) { if (m[1] !== "this") weekStart = mondayOf(fromIso(m[1])); const n = document.querySelector("nav.nav"); if (n) n.hidden = true; } }
 function watchWeek(){ if (unsubWeek) unsubWeek(); week = null; render(); if (store) unsubWeek = store.watchWeek(iso(weekStart), d => { week = d; render(); }); }
 
 /* ---------- seasonal sky ---------- */
