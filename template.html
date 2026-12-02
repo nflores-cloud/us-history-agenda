@@ -6,7 +6,7 @@
 <title>__TITLE__</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Lexend:wght@400;600;700&family=Limelight&family=Poiret+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Lexend:wght@400;600;700&family=Limelight&family=Poiret+One&family=Mountains+of+Christmas:wght@400;700&display=swap">
 <style>
 /* Layout: a week ledger — season banner on top, five day columns (stacking on phones), each lesson a row with its Atlas link. */
 :root{
@@ -80,6 +80,33 @@ body[data-wtheme="1920s"] button.primary,body[data-wtheme="1920s"] .seg button[a
 body[data-wtheme="1920s"] .seg,body[data-wtheme="1920s"] button,body[data-wtheme="1920s"] select,body[data-wtheme="1920s"] input[type=date]{border-color:#5a4a24}
 body[data-wtheme="1920s"] .agtable td a:not(.atlas),body[data-wtheme="1920s"] .entry .meta a,body[data-wtheme="1920s"] .wfrem a{background:rgba(227,188,85,.12);border-color:rgba(227,188,85,.5);color:#f6dd8f}
 @media (prefers-reduced-motion:reduce){body[data-wtheme="1920s"] h1 .h1-dates,body[data-wtheme="1920s"] h1 .h1-cls{animation:none}}
+/* Week theme: December. A snowy pine-forest evening: evergreen, cranberry ribbon, gold, and a string of twinkle lights (one look in light and dark) */
+:root body[data-wtheme="december"][data-wtheme][data-season]{--bg:#0c1f19;--surface:#11291f;--ink:#f4f8f3;--muted:#b9cdc1;--accent:#ff7a86;--accent-2:#f5d77e;--wash:#163629;--line:#2a4a3d;--on-accent:#ffffff;--ok:#9fd9b0;
+  --font-display:"Mountains of Christmas","Lexend",Georgia,serif;color-scheme:dark;
+  background-image:radial-gradient(900px 520px at 12% -10%,rgba(255,122,134,.22),transparent 60%),radial-gradient(900px 560px at 92% -6%,rgba(245,215,126,.18),transparent 62%),radial-gradient(1100px 600px at 50% 120%,rgba(220,240,255,.16),transparent 65%)}
+body[data-wtheme="december"] h1{margin-top:8px}
+body[data-wtheme="december"] h1 .h1-dates{color:#f5d77e;text-shadow:0 0 18px rgba(245,215,126,.45)}
+body[data-wtheme="december"] h1 .h1-cls{color:#ff7a86}
+body[data-wtheme="december"] .banner > div:first-child::after{content:"";display:block;width:min(600px,100%);height:30px;margin-top:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 30'%3E%3Cpath d='M0 4Q50 22 100 6T200 6T300 6T400 6T500 6T600 6' fill='none' stroke='%23395c4c' stroke-width='2'/%3E%3Cg%3E%3Cellipse cx='25' cy='16' rx='5' ry='7' fill='%23ff4d5e'/%3E%3Cellipse cx='75' cy='16' rx='5' ry='7' fill='%23f5d77e'/%3E%3Cellipse cx='125' cy='16' rx='5' ry='7' fill='%2363d58f'/%3E%3Cellipse cx='175' cy='16' rx='5' ry='7' fill='%2370b8ff'/%3E%3Cellipse cx='225' cy='16' rx='5' ry='7' fill='%23ff4d5e'/%3E%3Cellipse cx='275' cy='16' rx='5' ry='7' fill='%23f5d77e'/%3E%3Cellipse cx='325' cy='16' rx='5' ry='7' fill='%2363d58f'/%3E%3Cellipse cx='375' cy='16' rx='5' ry='7' fill='%2370b8ff'/%3E%3Cellipse cx='425' cy='16' rx='5' ry='7' fill='%23ff4d5e'/%3E%3Cellipse cx='475' cy='16' rx='5' ry='7' fill='%23f5d77e'/%3E%3Cellipse cx='525' cy='16' rx='5' ry='7' fill='%2363d58f'/%3E%3Cellipse cx='575' cy='16' rx='5' ry='7' fill='%2370b8ff'/%3E%3C/g%3E%3C/svg%3E") left center/600px 30px no-repeat;filter:drop-shadow(0 0 6px rgba(255,220,150,.55));animation:dec-twinkle 2.6s ease-in-out infinite}
+@keyframes dec-twinkle{0%,100%{filter:drop-shadow(0 0 3px rgba(255,220,150,.35)) brightness(.9)}50%{filter:drop-shadow(0 0 10px rgba(255,220,150,.8)) brightness(1.15)}}
+body[data-wtheme="december"] .sub{color:var(--accent-2);letter-spacing:.06em}
+body[data-wtheme="december"] .eyebrow{background:#0c1f19;border:1px solid #f5d77e;color:#f5d77e;box-shadow:0 0 16px -6px rgba(245,215,126,.6)}
+body[data-wtheme="december"] .focus,body[data-wtheme="december"] .agtable,body[data-wtheme="december"] .day,body[data-wtheme="december"] .paper{background:var(--surface);border:1px solid rgba(245,215,126,.35);border-top:5px solid #d2334a;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 22px 50px -24px rgba(0,0,0,.7),0 0 40px -18px rgba(255,122,134,.35)}
+body[data-wtheme="december"] .focus h2,body[data-wtheme="december"] .wflabel{color:#f5d77e;letter-spacing:.14em}
+body[data-wtheme="december"] .wftext{font-family:var(--font-display);font-weight:700;color:#ffffff;font-size:26px;text-shadow:0 0 14px rgba(255,255,255,.25)}
+body[data-wtheme="december"] .agtable thead th{background:linear-gradient(180deg,#1a3b2e,#12291f);border-bottom:2px solid #d2334a}
+body[data-wtheme="december"] .agtable thead th:first-child{color:#f5d77e}
+body[data-wtheme="december"] .agtable .dh .dayname,body[data-wtheme="december"] .dayname{font-family:var(--font-display);font-weight:700;color:#f5d77e;font-size:22px}
+body[data-wtheme="december"] .agtable th[scope=row]{background:#143126;color:#ff9aa3;letter-spacing:.12em;border-right:1px solid #2f5545}
+body[data-wtheme="december"] .agtable td{color:var(--ink)}
+body[data-wtheme="december"] .agtable td.topic{color:#f5d77e}
+body[data-wtheme="december"] .focusline{color:#ff9aa3}
+body[data-wtheme="december"] .wfrem li::marker{content:"\2744  ";color:#cfe6ff;font-size:12px}
+body[data-wtheme="december"] button.primary,body[data-wtheme="december"] .seg button[aria-pressed=true]{background:#d2334a;color:#fff;border-color:#d2334a}
+body[data-wtheme="december"] .seg,body[data-wtheme="december"] button,body[data-wtheme="december"] select,body[data-wtheme="december"] input[type=date]{border-color:#2f5545}
+body[data-wtheme="december"] .agtable td a:not(.atlas),body[data-wtheme="december"] .entry .meta a,body[data-wtheme="december"] .wfrem a{background:rgba(245,215,126,.12);border-color:rgba(245,215,126,.5);color:#f8e3a1}
+@media (prefers-reduced-motion:reduce){body[data-wtheme="december"] .banner > div:first-child::after{animation:none}}
+
 /* AP World Modern: ocean blue + copper, like an old map */
 body[data-cls="ap-world-modern"][data-season]{--accent:#1d4f7a;--accent-2:#a85a24;--wash:#e3ebf3;--line:#d3dde8;--on-accent:#ffffff}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body[data-cls="ap-world-modern"][data-season]{--accent:#8fc1ec;--accent-2:#e5a36d;--wash:#17222e;--line:#2c3b4b;--on-accent:#0d1620}}
@@ -297,7 +324,7 @@ dialog.wide{width:min(960px,calc(100vw - 32px))}
 <dialog id="focusDlg">
   <form id="focusForm" method="dialog">
     <h3>This week</h3>
-    <label>Week theme <span class="hint">For the class you are viewing</span><select id="fTheme"><option value="">Season (automatic)</option><option value="1920s">Roaring Twenties (1920s)</option></select></label>
+    <label>Week theme <span class="hint">For the class you are viewing</span><select id="fTheme"><option value="">Season (automatic)</option><option value="1920s">Roaring Twenties (1920s)</option><option value="december">December</option></select></label>
     <label>Weekly focus<input id="fFocus" autocomplete="off" placeholder="e.g. How did World War I change America at home?"></label>
     <label>Reminders <span class="hint">One per line.</span><textarea id="fRem" rows="5" placeholder="Guided reading due Wednesday 11:30 PM&#10;Unit quiz Friday"></textarea></label>
     <div class="actions"><button type="button" class="ghost" data-close>Cancel</button><button type="submit" class="primary">Save</button></div>
@@ -459,9 +486,11 @@ function render(){
   const todayIso = iso(new Date());
   renderTable(w, todayIso);
   const shortCls = viewCls ? viewCls.replace(/^US History II$/, "US II") : "";
-  { const wt = ((w.themes || {})[viewCls]) || "";
+  { const touchesDec = [0,1,2,3,4].some(k => addDays(weekStart,k).getMonth() === 11);
+    const wt = ((w.themes || {})[viewCls]) || (touchesDec ? (viewCls === "US History II" ? "1920s" : "december") : "");
     if ((document.body.dataset.wtheme || "") !== wt) { if (wt) document.body.dataset.wtheme = wt; else delete document.body.dataset.wtheme; sky.reset(); }
-    if (wt === "1920s") { $("seasonIcon").src = sky.icon("1920s"); $("seasonLabel").textContent = "Roaring Twenties \u00b7 1920s"; $("seasonLine").textContent = "Jazz, flappers and the Harlem Renaissance"; } }
+    if (wt === "1920s") { $("seasonIcon").src = sky.icon("1920s"); $("seasonLabel").textContent = "Roaring Twenties \u00b7 1920s"; $("seasonLine").textContent = "Jazz, flappers and the Harlem Renaissance"; }
+    if (wt === "december") { $("seasonIcon").src = sky.icon("december"); $("seasonLabel").textContent = "December \u00b7 " + addDays(weekStart,4).getFullYear(); $("seasonLine").textContent = "Snowflakes, twinkle lights and the countdown to winter break"; } }
   document.body.dataset.cls = viewCls ? viewCls.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";
   { const e2 = addDays(weekStart,4);
     $("weekTitle").replaceChildren(shortCls ? h("span",{class:"h1-cls"}, shortCls + " \u00b7 ") : "", "Week of ", h("span",{class:"h1-dates"}, `${fmtShort(weekStart)} \u2013 ${e2.getMonth()===weekStart.getMonth() ? e2.getDate() : fmtShort(e2)}`)); }
@@ -797,7 +826,8 @@ const sky = (() => {
     winter: ["#ffffff","#dbe8f5","#b9d0e8"],
     spring: ["#f5b3c8","#f8cad9","#ef93b3","#fbdde6"],
     summer: ["#ffd25e","#ffe39a","#fff0c2"],
-    "1920s": ["#d4af37","#f1d27a","#b8860b","#1c1a17","#fffaf0"]
+    "1920s": ["#d4af37","#f1d27a","#b8860b","#1c1a17","#fffaf0"],
+    december: ["#ffffff","#e6f1ff","#cfe2f7"]
   };
   const shade = (hex, f) => { const n = parseInt(hex.slice(1),16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
     const m = v => Math.max(0, Math.min(255, Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f))); return `rgb(${m(r)},${m(g)},${m(b)})`; };
@@ -824,38 +854,39 @@ const sky = (() => {
     c.fillStyle = g; c.beginPath(); c.moveTo(0,-1); c.quadraticCurveTo(.12,-.12,1,0); c.quadraticCurveTo(.12,.12,0,1); c.quadraticCurveTo(-.12,.12,-1,0); c.quadraticCurveTo(-.12,-.12,0,-1); c.fill(); }); }
   function strip(col){ return sprite(28, c => { c.fillStyle = col; c.fillRect(-.22,-.9,.44,1.8); c.fillStyle = "rgba(255,255,255,.25)"; c.fillRect(-.22,-.9,.12,1.8); }); }
   function build(){ const p = PAL[season];
+    if (season === "december") { sprites = [flake("#ffffff"), flake("#ffffff"), flake("#e6f1ff"), flake("#ffffff"), mote("#ff5a6a"), mote("#f5d77e"), mote("#63d58f"), mote("#ffffff"), star("#fff4c7")]; return; }
     if (season === "1920s") { sprites = [diamond("#d4af37"), diamond("#f1d27a"), diamond("#fff4c7"), strip("#d4af37"), strip("#f6dd8f"), strip("#fffaf0"), strip("#b8860b"), mote("#f6dc8a"), mote("#fff4c7"), star("#fff4c7"), star("#f1d27a")]; return; }
     sprites = season === "fall" ? p.flatMap(col => [leaf(col,0), leaf(col,0), leaf(col,1)])
       : season === "spring" ? [...p.map(blossom), ...p.map(blossom), leaf("#7fae5c",1), leaf("#94c06e",1)]
       : season === "winter" ? p.map(flake) : p.map(mote); }
   function make(){ const z = Math.random();
-    const size = season === "1920s" ? 6 + z * 10 : season === "summer" ? 6 + z * 12 : season === "winter" ? 4 + z * 10 : season === "spring" ? 7 + z * 10 : 9 + z * 17;
+    const size = season === "december" ? 4 + z * 10 : season === "1920s" ? 6 + z * 10 : season === "summer" ? 6 + z * 12 : season === "winter" ? 4 + z * 10 : season === "spring" ? 7 + z * 10 : 9 + z * 17;
     return {x: Math.random() * W, y: Math.random() * H, z, size, spr: sprites[Math.floor(Math.random() * sprites.length)],
       r: Math.random() * 6.28, vr: (Math.random() - .5) * .02, flip: Math.random() * 6.28, vf: .015 + Math.random() * .035, ph: Math.random() * 6.28, sw: .5 + Math.random() * 1.1}; }
   function resize(){ dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
   function reset(){ season = document.body.dataset.wtheme || document.body.dataset.season || "fall"; build();
-    const n = Math.round(Math.min(season === "winter" || season === "1920s" ? 64 : 38, W / (season === "winter" || season === "1920s" ? 22 : 34)));
+    const n = Math.round(Math.min(season === "winter" || season === "1920s" || season === "december" ? 64 : 38, W / (season === "winter" || season === "1920s" || season === "december" ? 22 : 34)));
     parts = Array.from({length: n}, make).sort((a,b) => a.z - b.z); if (still) frame(); }
   function frame(){ ctx.clearRect(0,0,W,H); const t = performance.now() / 1000; const wind = Math.sin(t * .13) * .7 + Math.sin(t * .41) * .3;
     for (const p of parts) {
       const sp = .35 + p.z * .8;
       if (!still) {
         if (season === "summer") { p.y -= .16 * sp; p.x += Math.sin(t * .5 + p.ph) * .25; }
-        else { const fall = season === "fall" ? .6 : season === "winter" ? .42 : .38;
+        else { const fall = season === "fall" ? .6 : season === "winter" || season === "december" ? .42 : .38;
           p.y += fall * sp + Math.sin(t * 1.3 + p.ph) * .18;
           p.x += (wind + Math.sin(t * .9 + p.ph) * p.sw) * sp * .6 + (season === "spring" ? .25 : 0);
           p.r += p.vr + wind * .004; p.flip += p.vf; }
         if (p.y > H + 40) { p.y = -40; p.x = Math.random() * W; } if (p.y < -40) { p.y = H + 40; p.x = Math.random() * W; }
         if (p.x > W + 40) p.x = -40; if (p.x < -40) p.x = W + 40;
       }
-      const flat = season === "summer" || season === "winter";
+      const flat = season === "summer" || season === "winter" || season === "december";
       ctx.globalAlpha = season === "summer" ? .3 + .45 * (.5 + .5 * Math.sin(t * 1.6 + p.ph)) : .3 + p.z * .6;
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); if (!flat) ctx.scale(Math.max(.18, Math.abs(Math.cos(p.flip))), 1);
       ctx.drawImage(p.spr, -p.size, -p.size, p.size * 2, p.size * 2); ctx.restore();
     }
     ctx.globalAlpha = 1; if (!still && !document.hidden) raf = requestAnimationFrame(frame); }
   function icon(s){ const prev = season; season = s;
-    const c = s === "1920s" ? diamond("#c9a227") : s === "fall" ? leaf("#d2511c",0) : s === "spring" ? blossom("#ef93b3") : s === "winter" ? flake("#7fa8cf")
+    const c = s === "december" ? star("#f5d77e") : s === "1920s" ? diamond("#c9a227") : s === "fall" ? leaf("#d2511c",0) : s === "spring" ? blossom("#ef93b3") : s === "winter" ? flake("#7fa8cf")
       : sprite(24, x => { x.fillStyle = "#f2b12e"; x.beginPath(); x.arc(0,0,.5,0,6.3); x.fill(); x.strokeStyle = "#f2b12e"; x.lineWidth = .14; x.lineCap = "round";
           for (let i = 0; i < 8; i++) { x.save(); x.rotate(i * Math.PI / 4); x.beginPath(); x.moveTo(0,-.68); x.lineTo(0,-.95); x.stroke(); x.restore(); } });
     season = prev; return c.toDataURL(); }
