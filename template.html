@@ -451,7 +451,7 @@ dialog.wide{width:min(960px,calc(100vw - 32px))}
     <div class="sghud" aria-live="polite"><span id="snowNeed">Next: snowball</span><span id="snowScore">Snowmen: 0</span><span id="snowTime">60s</span><span id="snowBest">Best: 0</span></div>
     <canvas id="snowCv" width="360" height="480" aria-label="Build-a-Snowman game. Move left and right to catch the pieces you need."></canvas>
     <div class="sgctl"><button type="button" id="snowL" aria-label="Move left">&#9664;</button><button type="button" class="go" id="snowGo">Start</button><button type="button" id="snowR" aria-label="Move right">&#9654;</button></div>
-    <p class="sgtip">Catch the pieces in order: 3 snowballs, coal, a carrot, a scarf and a hat. Senior mode: suns melt 2 pieces, a wrong piece knocks your top piece off, and it gets faster and windier every second. Use the arrow keys, drag on the game or tap the buttons.</p>
+    <p class="sgtip">Catch the pieces in order: 3 snowballs, coal, a carrot, a scarf and a hat. Senior mode: suns melt 2 pieces and it gets faster and windier every second. Use the arrow keys, drag on the game or tap the buttons.</p>
   </div>
 </dialog>
 <script>window.AGENDA_DATA = __AGENDA_DATA__;</script>
@@ -1060,7 +1060,7 @@ const sky = (() => {
         if (it.type === "sun") { st.parts.splice(-2, 2); st.msg = "Melted! -2 pieces"; st.msgT = 1.1; st.shake = 1; }
         else if (st.parts.length < ORDER.length && it.type === ORDER[st.parts.length]) { st.parts.push(it.type);
           if (st.parts.length === ORDER.length) { st.built++; st.msg = `Snowman #${st.built} built!`; st.msgT = 1.4; setTimeout(() => { if (st && !st.over) st.parts = []; }, 700); } }
-        else if (st.parts.length < ORDER.length) { st.parts.pop(); st.msg = "Wrong piece! Need " + NAMES[ORDER[st.parts.length]]; st.msgT = 1; st.shake = .6; }
+        else if (st.parts.length < ORDER.length) { st.msg = "Need " + NAMES[ORDER[st.parts.length]] + " next"; st.msgT = .8; }
         hud(); return false; }
       return it.y < H + 30; });
     if (st.time <= 0) { st.time = 0; st.over = true; if (st.built > best) { best = st.built; try { localStorage.setItem("snowman-best-senior", String(best)); } catch (e) {} } $("snowGo").textContent = "Play again"; }
