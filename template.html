@@ -451,7 +451,7 @@ dialog.wide{width:min(960px,calc(100vw - 32px))}
     <div class="sghud" aria-live="polite"><span id="snowNeed">Next: snowball</span><span id="snowScore">Snowmen: 0</span><span id="snowTime">60s</span><span id="snowBest">Best: 0</span></div>
     <canvas id="snowCv" width="360" height="480" aria-label="Build-a-Snowman game. Move left and right to catch the pieces you need."></canvas>
     <div class="sgctl"><button type="button" id="snowL" aria-label="Move left">&#9664;</button><button type="button" class="go" id="snowGo">Start</button><button type="button" id="snowR" aria-label="Move right">&#9654;</button></div>
-    <p class="sgtip">Catch the pieces in order: 3 snowballs, coal, a carrot, a scarf and a hat. Dodge the suns, they melt your snowman! Use the arrow keys, drag on the game or tap the buttons.</p>
+    <p class="sgtip">Catch the pieces in order: 3 snowballs, coal, a carrot, a scarf and a hat. Senior mode: suns melt 2 pieces, a wrong piece knocks your top piece off, and it gets faster and windier every second. Use the arrow keys, drag on the game or tap the buttons.</p>
   </div>
 </dialog>
 <script>window.AGENDA_DATA = __AGENDA_DATA__;</script>
@@ -999,7 +999,7 @@ const sky = (() => {
   const NAMES = {ball:"snowball", coal:"coal", carrot:"carrot", scarf:"scarf", hat:"hat", sun:"sun"};
   const R = [34, 26, 19];
   let st = null, raf = 0, last = 0, keys = {}, held = 0, best = 0;
-  try { best = +localStorage.getItem("snowman-best") || 0; } catch (e) {}
+  try { best = +localStorage.getItem("snowman-best-senior") || 0; } catch (e) {}
   const dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
   const flakes = Array.from({length: 40}, () => ({x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2, v: .3 + Math.random() * .7}));
   function fresh(){ return {x: W / 2, parts: [], items: [], spawn: 0, time: 60, built: 0, msg: "", msgT: 0, shake: 0, over: false, running: true}; }
@@ -1041,28 +1041,29 @@ const sky = (() => {
       ctx.font = "700 34px 'Mountains of Christmas', Georgia, serif"; ctx.fillText(st ? "Time's up!" : "Build-a-Snowman", W / 2, 170);
       ctx.font = "600 17px Lexend, sans-serif"; ctx.fillStyle = "#bff6e6";
       if (st) { ctx.fillText(`You built ${st.built} snowm${st.built === 1 ? "an" : "en"}!`, W / 2, 210); ctx.fillText(`Best: ${best}`, W / 2, 238); }
-      else { ctx.fillText("Catch the pieces in order", W / 2, 210); ctx.fillText("and dodge the melting suns.", W / 2, 234); }
+      else { ctx.fillText("Senior mode: catch the pieces", W / 2, 210); ctx.fillText("in order. Suns melt 2 pieces.", W / 2, 234); }
       ctx.fillStyle = "#ffb3d1"; ctx.fillText("Press Start to play", W / 2, 290); drawSnowman(W / 2, ORDER); }
     ctx.restore(); }
   function step(dt){ flakes.forEach(f => { f.y += f.v * dt * 60; f.x += Math.sin(f.y / 30) * .3; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } });
     if (!st || st.over) return;
     st.time -= dt; st.msgT = Math.max(0, st.msgT - dt); st.shake = Math.max(0, st.shake - dt * 3);
     const dir = (keys.ArrowLeft || keys.a || held < 0 ? -1 : 0) + (keys.ArrowRight || keys.d || held > 0 ? 1 : 0);
-    st.x = Math.max(44, Math.min(W - 44, st.x + dir * 300 * dt));
-    const elapsed = 60 - st.time, speed = 110 + elapsed * 3;
-    st.spawn -= dt; if (st.spawn <= 0) { st.spawn = Math.max(.42, .85 - elapsed * .006);
+    st.x = Math.max(44, Math.min(W - 44, st.x + dir * 360 * dt));
+    const elapsed = 60 - st.time, speed = 175 + elapsed * 5.5;
+    st.spawn -= dt; if (st.spawn <= 0) { st.spawn = Math.max(.26, .6 - elapsed * .007);
       const need = ORDER[st.parts.length] || "ball", r = Math.random(), others = ["ball","coal","carrot","scarf","hat"];
-      const type = elapsed > 4 && r < .2 ? "sun" : r < .62 ? need : others[Math.floor(Math.random() * others.length)];
-      st.items.push({type, x: 20 + Math.random() * (W - 40), y: -20, v: speed * (.85 + Math.random() * .3)}); }
+      const type = elapsed > 2 && r < .3 ? "sun" : r < .62 ? need : others[Math.floor(Math.random() * others.length)];
+      st.items.push({type, x: 20 + Math.random() * (W - 40), y: -20, v: speed * (.8 + Math.random() * .45), ph: Math.random() * 6.3, sway: Math.min(70, elapsed * 2.2) * Math.random()}); }
     const top = layout(st.parts).top;
-    st.items = st.items.filter(it => { it.y += it.v * dt;
-      if (Math.abs(it.x - st.x) < 34 && it.y >= top - 14 && it.y <= top + 18) {
-        if (it.type === "sun") { if (st.parts.length) st.parts.pop(); st.msg = "Melted! Watch out for suns"; st.msgT = 1.1; st.shake = 1; }
+    st.items = st.items.filter(it => { it.y += it.v * dt; it.x = Math.max(14, Math.min(W - 14, it.x + Math.cos(it.y / 45 + it.ph) * it.sway * dt));
+      if (Math.abs(it.x - st.x) < 26 && it.y >= top - 12 && it.y <= top + 14) {
+        if (it.type === "sun") { st.parts.splice(-2, 2); st.msg = "Melted! -2 pieces"; st.msgT = 1.1; st.shake = 1; }
         else if (st.parts.length < ORDER.length && it.type === ORDER[st.parts.length]) { st.parts.push(it.type);
           if (st.parts.length === ORDER.length) { st.built++; st.msg = `Snowman #${st.built} built!`; st.msgT = 1.4; setTimeout(() => { if (st && !st.over) st.parts = []; }, 700); } }
+        else if (st.parts.length < ORDER.length) { st.parts.pop(); st.msg = "Wrong piece! Need " + NAMES[ORDER[st.parts.length]]; st.msgT = 1; st.shake = .6; }
         hud(); return false; }
       return it.y < H + 30; });
-    if (st.time <= 0) { st.time = 0; st.over = true; if (st.built > best) { best = st.built; try { localStorage.setItem("snowman-best", String(best)); } catch (e) {} } $("snowGo").textContent = "Play again"; }
+    if (st.time <= 0) { st.time = 0; st.over = true; if (st.built > best) { best = st.built; try { localStorage.setItem("snowman-best-senior", String(best)); } catch (e) {} } $("snowGo").textContent = "Play again"; }
     hud(); }
   function loop(t){ const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; step(dt); draw(); if (dlg.open) raf = requestAnimationFrame(loop); }
   function start(){ st = fresh(); $("snowGo").textContent = "Restart"; hud(); cv.focus(); }
