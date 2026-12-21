@@ -1049,14 +1049,14 @@ const sky = (() => {
     st.time -= dt; st.msgT = Math.max(0, st.msgT - dt); st.shake = Math.max(0, st.shake - dt * 3);
     const dir = (keys.ArrowLeft || keys.a || held < 0 ? -1 : 0) + (keys.ArrowRight || keys.d || held > 0 ? 1 : 0);
     st.x = Math.max(44, Math.min(W - 44, st.x + dir * 360 * dt));
-    const elapsed = 60 - st.time, speed = 175 + elapsed * 5.5;
-    st.spawn -= dt; if (st.spawn <= 0) { st.spawn = Math.max(.26, .6 - elapsed * .007);
+    const elapsed = 60 - st.time, speed = 160 + elapsed * 4.5;
+    st.spawn -= dt; if (st.spawn <= 0) { st.spawn = Math.max(.3, .65 - elapsed * .007);
       const need = ORDER[st.parts.length] || "ball", r = Math.random(), others = ["ball","coal","carrot","scarf","hat"];
-      const type = elapsed > 2 && r < .3 ? "sun" : r < .62 ? need : others[Math.floor(Math.random() * others.length)];
-      st.items.push({type, x: 20 + Math.random() * (W - 40), y: -20, v: speed * (.8 + Math.random() * .45), ph: Math.random() * 6.3, sway: Math.min(70, elapsed * 2.2) * Math.random()}); }
+      const type = elapsed > 3 && r < .25 ? "sun" : r < .62 ? need : others[Math.floor(Math.random() * others.length)];
+      st.items.push({type, x: 20 + Math.random() * (W - 40), y: -20, v: speed * (.8 + Math.random() * .45), ph: Math.random() * 6.3, sway: Math.min(55, elapsed * 1.8) * Math.random()}); }
     const top = layout(st.parts).top;
     st.items = st.items.filter(it => { it.y += it.v * dt; it.x = Math.max(14, Math.min(W - 14, it.x + Math.cos(it.y / 45 + it.ph) * it.sway * dt));
-      if (Math.abs(it.x - st.x) < 26 && it.y >= top - 12 && it.y <= top + 14) {
+      if (Math.abs(it.x - st.x) < 29 && it.y >= top - 13 && it.y <= top + 16) {
         if (it.type === "sun") { st.parts.splice(-2, 2); st.msg = "Melted! -2 pieces"; st.msgT = 1.1; st.shake = 1; }
         else if (st.parts.length < ORDER.length && it.type === ORDER[st.parts.length]) { st.parts.push(it.type);
           if (st.parts.length === ORDER.length) { st.built++; st.msg = `Snowman #${st.built} built!`; st.msgT = 1.4; setTimeout(() => { if (st && !st.over) st.parts = []; }, 700); } }
